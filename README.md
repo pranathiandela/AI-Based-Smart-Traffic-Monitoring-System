@@ -28,6 +28,52 @@ The road-zone monitoring module counts vehicles within a defined region and clas
 
 ![Traffic Density Analysis](assets/screenshots/traffic-density-analysis.png)
 
+
+
+## System Architecture
+
+The system processes traffic video through vehicle detection, tracking, traffic analysis, and license plate recognition modules.
+
+```mermaid
+flowchart TD
+    A["Input Video / Webcam"] --> B["main.py"]
+    B --> C["vehicle_detector.py"]
+
+    C --> D["OpenCV Frame Processing"]
+    D --> E["YOLOv8 Vehicle Detection"]
+    E --> F["ByteTrack Vehicle Tracking"]
+
+    F --> G["Vehicle Analysis"]
+    G --> H["Vehicle Counting"]
+    G --> I["Traffic Density Analysis"]
+    G --> J["Speed Estimation"]
+
+    F --> K["License Plate Detection"]
+    K --> L["Plate Detector - YOLO"]
+    L --> M["Plate Crop"]
+    M --> N["EasyOCR Recognition"]
+    N --> O["PlateReadingAggregator"]
+    O --> P["Vehicle ID Association"]
+
+    H --> Q["Annotated Output Video"]
+    I --> Q
+    J --> Q
+    P --> Q
+    Q --> R["OpenCV Video Writer"]
+```
+
+### Main Modules
+
+| Module | Responsibility |
+|---|---|
+| `main.py` | Application entry point and argument parsing |
+| `vehicle_detector.py` | Main video processing and analysis pipeline |
+| `vehicle_tracker.py` | YOLOv8 vehicle detection and ByteTrack tracking |
+| `plate_detector.py` | License plate detection |
+| `plate_recognizer.py` | License plate text recognition using EasyOCR |
+| `utils.py` | Plate text processing and reading aggregation |
+
+
 ## Technology Stack
 
 | Component | Technology |
