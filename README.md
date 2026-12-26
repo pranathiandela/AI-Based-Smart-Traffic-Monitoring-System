@@ -340,6 +340,25 @@ Press `Q` to stop the test window.
 
 
 
+
+## Application Screenshots
+
+
+
+### Vehicle Detection and Tracking
+
+
+The system detects and tracks vehicles using YOLOv8 and ByteTrack, displaying vehicle IDs, classifications, and estimated movement speeds.
+
+![Vehicle Detection and Tracking](assets/screenshots/traffic-monitor-overview.png)
+
+### Traffic Density Monitoring
+
+The road-zone monitoring module counts vehicles within a defined region and classifies traffic density as LOW, MEDIUM, or HIGH.
+
+![Traffic Density Analysis](assets/screenshots/traffic-density-analysis.png)
+
+
 ## Future Improvements
 
 
