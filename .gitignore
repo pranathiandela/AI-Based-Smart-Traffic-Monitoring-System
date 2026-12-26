@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Model weights
+# Keep model weights locally; document download instructions in README.
+# Uncomment if you don't want to upload weights to GitHub.
+# models/weights/*.pt
+
+# Input datasets
+data/raw/
+data/processed/
+
+# Generated outputs
+outputs/videos/
+outputs/evidence/
+outputs/images/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
